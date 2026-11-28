@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Inscripción inicial</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -363,7 +363,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Inscripciones, certificados y trámites.</div>
+            <div class="module-tag">Módulo: Inscripción inicial</div>
         </header>
 
         <div id="selectionScreen">
@@ -379,25 +379,25 @@
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Este bloque presenta los conceptos básicos, documentación y requisitos generales de la inscripción inicial de automotores.</div>
+                    <div class="block-desc">requisitos de inscripción inicial 0km, Solicitud Tipo 01-D, regla del modelo-año, certificados de origen, datos del adquirente, prendas, duplicados y regímenes especiales.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Este bloque analiza requisitos, controles y consecuencias normativas en la inscripción inicial de automotores.</div>
+                    <div class="block-desc">omisión de constatación en SCAI, discordancias documentales, riesgos en armados sin RUDAC, vicios en sorteos, venta anticipada en discapacidad y falta de bloqueo en temporarias.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Este bloque presenta situaciones reales de inscripción inicial y analiza decisiones correctas e incorrectas en el desarrollo del trámite.</div>
+                    <div class="block-desc">extravío de certificados, modelo-año diferido, importación por cuenta y orden, vehículos de rifas, armados fuera de fábrica, importación temporaria y maquinaria agrícola.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Este bloque ejercita la aplicación operativa de los requisitos y controles de la inscripción inicial en situaciones habituales de gestión.</div>
+                    <div class="block-desc">confección de Solicitud Tipo 01-D, control de planillas, constatación en SCAI, inscripción virtual RUV/RUNA, armado de legajos A y B, y duplicados por extravío.</div>
                 </div>
             </div>
         </div>
@@ -500,653 +500,547 @@
         }
 
         // ===== ACTIVIDADES: validaciones de texto simplificadas ===
-const modules = {
+// ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Procedimiento nacional",
+                    title: "Requisitos de inscripción inicial 0km",
+                    instruction: "Define las exigencias documentales básicas para inscribir un automotor 0km de fabricación nacional.",
+                    tutor: "Considera que se debe probar la adquisición y cumplir con la identificación, domicilio y verificación.",
+                    explanation: "La inscripción exige la <strong>acreditación</strong> de origen mediante la <strong>factura</strong> y la constatación de la <strong>guarda</strong> habitual.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["acredi", "factur", "guarda", "inscri", "exige", "origen", "median", "consta", "habitu", "define"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Vías de tramitación",
+                    title: "Instrumentación por Solicitud Tipo 01-D y RUV",
+                    instruction: "Clasifica las alternativas de petición presencial en Registro Seccional o remota ante el Registro Único Virtual.",
+                    tutor: "Compara el trámite con formulario físico o digital que puede realizar el comerciante habitualista en el RUNA.",
+                    explanation: "La petición presencial en el registro <strong>seccional</strong> o la vía <strong>virtual</strong> la gestiona el <strong>comerciante</strong> habilitado.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["seccio", "virtua", "comerc", "petici", "presen", "regist", "gestio", "habili", "clasif", "altern"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Regla temporal",
+                    title: "Consignación del modelo-año",
+                    instruction: "Selecciona las tres condiciones reglamentarias para inscribir vehículos fabricados desde el primero de abril con modelo-año del período siguiente.",
+                    items: [
+                        { text: "Consignar el año calendario siguiente en certificados emitidos desde el 1 de abril", correct: true },
+                        { text: "Practicar la inscripción inicial a partir del 1 de enero del año siguiente", correct: true },
+                        { text: "Regir el año de inscripción si la factura tiene fecha previa al 1 de enero", correct: true },
+                        { text: "Exigir la refacturación obligatoria en fábrica cuando cambie el año calendario", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las pautas de la Resolución Ex-S.I.M. 416/82 para la validez temporal del modelo-año.",
+                    explanation: "Consignar el <strong>modelo-año</strong> del período siguiente permite inscribir desde <strong>enero</strong> respetando la <strong>factura</strong> original."
+                },
+                {
+                    type: 'text',
+                    badge: "Estructura documental",
+                    title: "Planillas del Certificado de Fabricación",
+                    instruction: "Detalla la función registral de cada una de las tres planillas del Certificado de Fabricación Nacional.",
+                    tutor: "Repasa la distribución del ejemplar de título para el usuario y las planillas destinadas a los legajos A y B.",
+                    explanation: "La planilla 1 constituye el <strong>título</strong>, la planilla 2 integra el <strong>legajo</strong> A y la planilla 3 conforma los <strong>folios</strong> del B.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["titulo", "legajo", "folios", "planil", "consti", "integr", "confor", "detall", "funcio", "regist"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Identificación de fábrica",
+                    title: "Datos de la unidad y motor",
+                    instruction: "Completar la frase<br><br>Las fábricas terminales deben consignar la numeración ________ del certificado, precisar la marca y tipo del vehículo, e indicar fielmente la codificación grabada en el _____ y en el ______.",
+                    blanks: ["continua", "motor", "chasis"],
+                    tutor: "Recuerda la exigencia de reproducir exactamente las siglas y números troquelados en el vehículo.",
+                    explanation: "Mantener la numeración <strong>continua</strong> y registrar la codificación de <strong>motor</strong> y <strong>chasis</strong> otorga identidad al rodado."
+                },
+                {
+                    type: 'text',
+                    badge: "Carga del adquirente",
+                    title: "Datos tributarios y de caracterización",
+                    instruction: "Expone los códigos de caracterización, uso y datos personales que debe completar el comprador en la inscripción inicial.",
+                    tutor: "Analiza los casilleros para tipo, uso oficial o privado, destino de transporte y datos de identidad o sociedad.",
+                    explanation: "La <strong>caracterización</strong> del uso, el <strong>destino</strong> asignado y los datos del <strong>comprador</strong> completan la Solicitud Tipo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["caract", "destin", "compra", "asigna", "datos", "comple", "solici", "tipo", "expone", "codigo"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Trámites supeditados",
+                    title: "Inscripción condicionada a prenda",
+                    instruction: "Identifica los tres requisitos para ingresar simultáneamente la inscripción inicial y la constitución de prenda.",
+                    items: [
+                        { text: "Presentación conjunta de la Solicitud Tipo 01 junto a la Solicitud Tipo 03", correct: true },
+                        { text: "Detalle del monto garantizado y la cantidad de cuotas pactadas en la prenda", correct: true },
+                        { text: "Condicionamiento de la titularidad a la inscripción efectiva del derecho real prendario", correct: true },
+                        { text: "Exención total del pago de aranceles de inscripción por existir financiación", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa los formularios de origen y garantía junto con las condiciones financieras declaradas.",
+                    explanation: "Presentar el formulario <strong>01</strong> con el <strong>03</strong> supedita la adquisición al registro de la <strong>prenda</strong> financiera."
+                },
+                {
+                    type: 'text',
+                    badge: "Extravío de origen",
+                    title: "Duplicado de certificado de fábrica",
+                    instruction: "Describe el procedimiento ante el robo o extravío del certificado de fabricación nacional previo a inscribir.",
+                    tutor: "Considera la denuncia policial y el trámite ante el comerciante o fábrica para gestionar el nuevo ejemplar.",
+                    explanation: "Radicar la <strong>denuncia</strong> policial ante el comercio permite gestionar el <strong>duplicado</strong> del certificado en <strong>concesionaria</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["denunc", "conces", "duplic", "radica", "polici", "ante", "comerc", "permit", "gestio", "certif"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Regímenes especiales",
+                    title: "Discapacidad y subastas oficiales",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Los vehículos adquiridos por el régimen de discapacidad bajo Ley 19.279 son inembargables por plazos legales", color: "green" },
+                        { text: "Los automotores adjudicados por discapacidad pueden venderse libremente sin esperar el plazo de restricción", color: "red" },
+                        { text: "La inscripción de unidades subastadas por organismos oficiales requiere Solicitud Tipo 05 y acta de subasta", color: "green" },
+                        { text: "Las unidades armadas fuera de fábrica pueden inscribirse sin indicar la procedencia legal de sus autopartes", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los plazos de inembargabilidad para discapacidad y las exigencias del RUDAC para autopartes.",
+                    explanation: "Comprobar los plazos de <strong>discapacidad</strong> y la documentación de <strong>subasta</strong> garantiza la validez de regímenes <strong>especiales</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Maquinaria y cuatriciclos",
+                    title: "Normativa de unidades especiales y RUDAC",
+                    instruction: "Sintetiza la aplicación de normas registrales a maquinarias agrícolas por Disposición 849/96 y la regulación de autopartes.",
+                    tutor: "Aborda la asimilación registral de tractores o cosechadoras y la trazabilidad de repuestos en el RUDAC.",
+                    explanation: "Asimilar la <strong>maquinaria</strong> al régimen general y exigir trazabilidad en <strong>autopartes</strong> regula los <strong>cuatriciclos</strong> y especiales.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["maquin", "cuatri", "autopa", "asimil", "regime", "genera", "exigir", "trazab", "regula", "especi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Errores en importación",
+                    title: "Omisión de constatación en SCAI",
+                    instruction: "Examina las consecuencias operativas de inscribir un vehículo importado sin verificar el certificado en el SCAI.",
+                    tutor: "Analiza el riesgo de procesar documentación falsa o con datos no coincidentes en la base aduanera.",
+                    explanation: "La <strong>omisión</strong> de la <strong>constatación</strong> digital en el sistema bloquea el trámite de <strong>importación</strong> por seguridad.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["omisio", "consta", "import", "digita", "sistem", "bloque", "tramit", "seguri", "examin", "consec"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Discrepancia documental",
+                    title: "Inconsistencias entre factura y certificado",
+                    instruction: "Evalúa los perjuicios que causa la discordancia de números de motor o chasis entre la factura y el certificado de fábrica.",
+                    tutor: "Considera el rechazo del trámite por falta de coincidencia en los datos de identificación del rodado.",
+                    explanation: "Detectar una <strong>discrepancia</strong> en los <strong>datos</strong> identificatorios genera la inmediata <strong>observación</strong> del expediente inicial.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["discre", "datos", "observ", "detect", "identi", "genera", "inmedi", "expedi", "inicia", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Procedencia ilegítima",
+                    title: "Riesgos en armados fuera de fábrica",
+                    instruction: "Distingue las tres irregularidades graves al intentar inscribir un vehículo armado fuera de fábrica sin control RUDAC.",
+                    items: [
+                        { text: "Imposibilidad de acreditar el origen lícito de las autopartes utilizadas", correct: true },
+                        { text: "Incumplimiento de las obleas de identificación y trazabilidad de la Ley 25.761", correct: true },
+                        { text: "Rechazo del trámite por falta de inscripción del desarmadero en el registro oficial", correct: true },
+                        { text: "Otorgamiento automático del certificado de fabricación por la sola declaración jurada", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las infracciones al régimen de desarmaderos y la falta de obleas de identificación en piezas recuperadas.",
+                    explanation: "La falta de origen en <strong>autopartes</strong>, la omisión de <strong>obleas</strong> y la falta de <strong>RUDAC</strong> paralizan el trámite."
+                },
+                {
+                    type: 'text',
+                    badge: "Vicios en sorteos",
+                    title: "Falacias en premios y rifas",
+                    instruction: "Cuestiona la invalidez de inscribir un vehículo adjudicado por rifa cuando la factura no está a nombre de la entidad organizadora.",
+                    tutor: "Recuerda que la adquisición previa debe figurar a nombre de la institución y el alta a nombre del ganador.",
+                    explanation: "Extender la <strong>factura</strong> a un tercero ajeno a la <strong>entidad</strong> organizadora anula el trámite del <strong>adjudicado</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["factur", "entida", "adjudi", "extend", "tercer", "ajeno", "organi", "anula", "tramit", "cuesti"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Regímenes diplomáticos",
+                    title: "Falta de libre disponibilidad",
+                    instruction: "Completar la frase<br><br>La inscripción de vehículos importados por diplomáticos exige el certificado de libre disponibilidad expedido por el Ministerio de _____________________, sin el cual el Registro Seccional debe ________ la petición de matrícula __________.",
+                    blanks: ["Relaciones Exteriores", "rechazar", "definitiva"],
+                    tutor: "Identifica el organismo nacional de ceremonial que autoriza la disponibilidad comercial del bien.",
+                    explanation: "Omitir la intervención de <strong>Relaciones Exteriores</strong> obliga a <strong>rechazar</strong> la inscripción <strong>definitiva</strong> del vehículo diplomático."
+                },
+                {
+                    type: 'text',
+                    badge: "Inobservancia en prenda",
+                    title: "Errores en la inscripción condicionada",
+                    instruction: "Señala las fallas operativas de registrar la titularidad sin verificar los datos del contrato prendario en el Formulario 03.",
+                    tutor: "Reflexiona sobre la falta de coincidencia en los montos, cuotas o acreedores que invalida la garantía.",
+                    explanation: "Inscribir la <strong>prenda</strong> con <strong>inconsistencia</strong> en los montos desprotege la operación <strong>condicionada</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["prenda", "condic", "incons", "inscri", "montos", "despro", "operac", "senala", "fallas", "operat"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Violación de plazos",
+                    title: "Venta anticipada en discapacidad",
+                    instruction: "Reconoce las tres sanciones jurídicas que surgen al transferir un vehículo para personas con discapacidad antes del plazo legal.",
+                    items: [
+                        { text: "Nulidad absoluta de la transferencia o venta intentada sin autorización", correct: true },
+                        { text: "Mantenimiento del embargo legal dispuesto por la Ley 19.279", correct: true },
+                        { text: "Exigencia de restitución de franquicias impositivas al Estado Nacional", correct: true },
+                        { text: "Cancelación definitiva del Certificado de Fabricación por la fábrica terminal", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica la inalienabilidad temporal de 30 meses para nacionales y 4 años para importados.",
+                    explanation: "Vender antes del plazo causa la <strong>nulidad</strong> de la cesión, mantiene el <strong>embargo</strong> y exige restituir <strong>franquicias</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Desatención de la Ley 25.761",
+                    title: "Comercialización clandestina de partes",
+                    instruction: "Analiza las consecuencias administrativas y penales de utilizar motores o piezas sin la oblea de trazabilidad en armados.",
+                    tutor: "Aborda las inspecciones del RUDAC y la incautación de repuestos no identificados formalmente.",
+                    explanation: "Ignorar la <strong>trazabilidad</strong> de repuestos sin la correspondiente <strong>oblea</strong> deriva en <strong>sanción</strong> penal y decomiso.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["trazab", "oblea", "sancio", "ignora", "repues", "corres", "deriva", "penal", "decomi", "analiz"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Incoherencia temporal",
+                    title: "Error de modelo-año en facturas previas",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Si la inscripción inicial de un vehículo con certificado 1 de abril ocurre en enero, rige el año de inscripción", color: "green" },
+                        { text: "La fecha de la factura prevalece siempre sobre el modelo-año consignado en el certificado de fabricación", color: "red" },
+                        { text: "Los concesionarios deben colocar el sello aclaratorio de la Resolución Ex-S.I.M. 416/82 al dorso del título", color: "green" },
+                        { text: "Un vehículo fabricado en mayo puede inscribirse en noviembre con el modelo-año del año siguiente", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Analiza los plazos de inscripción a partir del 1 de enero para aplicar el modelo-año posterior.",
+                    explanation: "Aplicar el <strong>modelo-año</strong> del año posterior requiere inscribir desde <strong>enero</strong> con el sello de <strong>concesionario</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Bloqueo omitido",
+                    title: "Falta de notificación por importación temporaria",
+                    instruction: "Juzga las complicaciones que ocurren cuando el Registro no notifica el bloqueo de una radicación temporaria anterior.",
+                    tutor: "Considera la duplicación de dominios activos y la falta de control sobre la nacionalización definitiva.",
+                    explanation: "Omitir comunicar la <strong>temporaria</strong> impide disponer el <strong>bloqueo</strong> de la <strong>radicación</strong> previa del vehículo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tempor", "bloque", "radica", "omitir", "comuni", "impide", "dispon", "previa", "vehicu", "juzga"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Pérdida en concesionaria",
+                    title: "Extravío de certificado por el vendedor",
+                    instruction: "Resuelve la secuencia de acciones cuando la concesionaria pierde el certificado de fabricación antes de inscribir el 0km.",
+                    tutor: "Orienta la radicación de la denuncia de extravío, la presentación de Solicitud Tipo 02 y el pedido a fábrica.",
+                    explanation: "Tramitar la <strong>denuncia</strong> formal y presentar la Solicitud Tipo permite obtener el <strong>duplicado</strong> en <strong>fábrica</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["denunc", "duplic", "fabric", "tramit", "formal", "presen", "solici", "tipo", "permit", "obtene"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Motovehículo en enero",
+                    title: "Inscripción con modelo-año posterior",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Si la factura de una moto es de noviembre y el certificado dice año siguiente, en enero se inscribe con año nuevo", color: "green" },
+                        { text: "La moto facturada en noviembre debe inscribirse obligatoriamente con el año calendario de la factura", color: "red" },
+                        { text: "El Registro Seccional debe verificar que el certificado fue emitido con posterioridad al 1 de abril", color: "green" },
+                        { text: "El comprador puede exigir el cambio de modelo-año aunque la inscripción se realice en diciembre", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma que la inscripción efectiva en enero habilita la asignación del modelo-año posterior.",
+                    explanation: "Verificar el certificado del 1 de <strong>abril</strong> e inscribir en <strong>enero</strong> valida el <strong>modelo-año</strong> posterior."
+                },
+                {
+                    type: 'text',
+                    badge: "Régimen de importación",
+                    title: "Compra por cuenta y orden",
+                    instruction: "Determina la documentación requerida para inscribir un vehículo importado adquirido por cuenta y orden del usuario.",
+                    tutor: "Incluye la presentación de la Solicitud Tipo 01-D, el certificado de importación y la constancia de la operación.",
+                    explanation: "La compra por <strong>cuenta</strong> y <strong>orden</strong> exige acompañar la constancia de <strong>importación</strong> con la Solicitud Tipo 01-D.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["cuenta", "orden", "import", "compra", "exige", "acompa", "consta", "solici", "tipo", "determ"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Adjudicación de premios",
+                    title: "Inscripción de vehículo de rifa",
+                    instruction: "Precisa los tres documentos indispensables para inscribir a nombre del ganador un automotor obtenido en un sorteo.",
+                    items: [
+                        { text: "Acta o certificado de sorteo expedido por escribano público", correct: true },
+                        { text: "Factura de compra emitida a nombre de la entidad organizadora", correct: true },
+                        { text: "Autorización oficial de la autoridad competente para realizar la rifa", correct: true },
+                        { text: "Copia de la cédula de identificación a nombre del presidente de la entidad", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa el acta notarial del premio, la factura a la institución y el permiso administrativo de la rifa.",
+                    explanation: "Acompañar el <strong>acta</strong> del sorteo, la <strong>factura</strong> a la entidad y la <strong>autorización</strong> oficial formaliza el trámite."
+                },
+                {
+                    type: 'text',
+                    badge: "Reconstrucción de origen",
+                    title: "Armado fuera de fábrica con repuestos",
+                    instruction: "Dictamina los pasos para regularizar la inscripción de un vehículo armado fuera de fábrica usando piezas registradas.",
+                    tutor: "Contempla la verificación de comprobantes de compra de piezas, la registración en desarmadero y el control técnico.",
+                    explanation: "Acreditar el origen en <strong>RUDAC</strong>, adjuntar las <strong>facturas</strong> de piezas e inscribir como <strong>armados</strong> regulariza la unidad.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["armado", "factur", "rudac", "acredi", "origen", "adjunt", "piezas", "inscri", "regula", "unidad"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Permanencia vencida",
+                    title: "Automotor importado temporario",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "La cédula del automotor importado temporario debe indicar la fecha límite de validez de la inscripción", color: "green" },
+                        { text: "Vencido el plazo de permanencia temporaria, el vehículo queda radicado definitivamente sin trámite", color: "red" },
+                        { text: "Si la unidad fue nacionalizada previamente en otro Registro, debe comunicarse el bloqueo del dominio anterior", color: "green" },
+                        { text: "Los vehículos importados temporariamente pueden transferirse a cualquier residente del país sin restricciones", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los controles de vencimiento en cédula y legajo para la admisión temporaria.",
+                    explanation: "Registrar el vencimiento en <strong>cédula</strong> y notificar el <strong>bloqueo</strong> anterior controla la importación <strong>temporaria</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Maquinaria vial",
+                    title: "Alta por Disposición 849/96",
+                    instruction: "Propone el procedimiento para inscribir una motoniveladora 0km mediante las normas técnico registrales vigentes.",
+                    tutor: "Asimila los requisitos de Solicitud Tipo, certificado de fabricación o importación y factura al régimen automotor.",
+                    explanation: "Presentar la Solicitud Tipo con el <strong>certificado</strong> de <strong>fábrica</strong> permite dar el alta a la <strong>maquinaria</strong> vial.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["maquin", "certif", "fabric", "presen", "solici", "tipo", "permit", "alta", "vial", "propon"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Rodados livianos",
+                    title: "Requisitos para cuatriciclos",
+                    instruction: "Discrimina los tres requisitos obligatorios para procesar la inscripción inicial de un cuatriciclo en el Registro.",
+                    items: [
+                        { text: "Presentación del Certificado de Fabricación o Importación que identifique la unidad", correct: true },
+                        { text: "Factura de compra que acredite la adquisición del cuatriciclo", correct: true },
+                        { text: "Cumplimiento de los recaudos de identidad y domicilio del adquirente", correct: true },
+                        { text: "Licencia de conducir de categoría profesional para transporte de cargas", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca los documentos de origen, adquisición e identidad exigibles a todo vehículo ligero de cuatro ruedas.",
+                    explanation: "Verificar el <strong>certificado</strong> de origen, la <strong>factura</strong> de compra y la <strong>identidad</strong> del adquirente habilita el cuatriciclo."
+                },
+                {
+                    type: 'text',
+                    badge: "Migración digital",
+                    title: "Sustitución por certificado electrónico en SCAI",
+                    instruction: "Orienta la tramitación ante el Registro cuando un certificado de importación físico antiguo debe convertirse a digital.",
+                    tutor: "Aborda la consulta en el sistema de importados y la incorporación del formato electrónico al legajo.",
+                    explanation: "Solicitar la <strong>sustitución</strong> al formato <strong>electrónico</strong> permite la verificación en el <strong>SCAI</strong> oficial.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sustit", "electr", "scai", "solici", "format", "permit", "verifi", "oficia", "orient", "tramit"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Financiación y exención",
+                    title: "Adquisición por discapacidad con prenda",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Se puede constituir prenda sobre el saldo de precio en vehículos adquiridos bajo el régimen de discapacidad", color: "green" },
+                        { text: "El incumplimiento de cuotas en un auto de discapacidad impide al acreedor ejecutar la garantía prendaria", color: "red" },
+                        { text: "El título y legajo deben contener la leyenda explicativa de la adquisición por Ley 19.279", color: "green" },
+                        { text: "El beneficio de inembargabilidad caduca al año de la inscripción sin importar el origen de la unidad", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Reconoce las excepciones a la inembargabilidad para saldos de precio garantizados con prenda.",
+                    explanation: "Autorizar la <strong>prenda</strong> por saldo de precio y hacer constar la <strong>ley</strong> en el legajo protege la <strong>operación</strong> de compra."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Confección de formulario",
+                    title: "Llenado de la Solicitud Tipo 01-D",
+                    instruction: "Elige los tres recaudos formales para el llenado y presentación de la Solicitud Tipo 01-D ante el Registro.",
+                    items: [
+                        { text: "Utilizar máquina de escribir o letra de imprenta perfectamente legible en tinta negra o azul", correct: true },
+                        { text: "Consignar los códigos de caracterización de uso", correct: true },
+                        { text: "tipo y destino del automotor", correct: true },
+                        { text: "Completar la identificación completa del adquirente y los datos del vehículo", correct: true },
+                        { text: "Redactar las observaciones a lápiz para permitir correcciones futuras en caja", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las pautas de legibilidad, tinta autorizada y completamiento de rubros de caracterización e identidad.",
+                    explanation: "Escribir con <strong>imprenta</strong> legible, detallar la <strong>caracterización</strong> y completar los datos del <strong>adquirente</strong> conforma el 01-D."
+                },
+                {
+                    type: 'text',
+                    badge: "Auditoría de planillas",
+                    title: "Control del Certificado de Fabricación",
+                    instruction: "Instruye los controles visuales que debe realizar el registrador sobre las tres planillas del certificado de fábrica.",
+                    tutor: "Verifica que la numeración continua sea idéntica y los datos de motor y chasis coincidan en todos los ejemplares.",
+                    explanation: "Auditar la <strong>legibilidad</strong> de las tres <strong>planillas</strong> asegura la <strong>correspondencia</strong> entre el título y legajos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["legibi", "planil", "corres", "audita", "tres", "asegur", "titulo", "legajo", "instru", "contro"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Verificación en red",
+                    title: "Constatación digital en SCAI",
+                    instruction: "Completar la frase<br><br>Antes de procesar el alta de un vehículo importado, el registrador consulta el certificado en el sistema _____, verifica el régimen de ingreso y realiza la _______ e incorporación del documento al ______.",
+                    blanks: ["SCAI", "reserva", "legajo"],
+                    tutor: "Recuerda el circuito informático para validar la autenticidad de la importación aduanera.",
+                    explanation: "Consultar el <strong>SCAI</strong> permite efectuar la <strong>reserva</strong> del certificado e incorporarlo al <strong>legajo</strong> correspondiente."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Trámite a distancia",
+                    title: "Inscripción por RUV y RUNA",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El comerciante habitualista puede peticionar la inscripción inicial virtual a través de la plataforma RUNA", color: "green" },
+                        { text: "La petición por Registro Único Virtual exime de acompañar la factura de compra de la unidad 0km", color: "red" },
+                        { text: "El sistema valida la información del certificado de fabricación o importación mediante consulta remota", color: "green" },
+                        { text: "La inscripción inicial remota emite únicamente constancias informales sin valor de título de propiedad", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los procedimientos digitales de petición inicial disponibles para comerciantes registrados.",
+                    explanation: "Peticionar en <strong>RUNA</strong> agiliza la validación <strong>remota</strong> manteniendo la exigencia de la <strong>factura</strong> de compra."
+                },
+                {
+                    type: 'text',
+                    badge: "Armado de carpeta",
+                    title: "Distribución de legajo A y B",
+                    instruction: "Prescribe el ordenamiento de la documentación entre el Legajo A de la Dirección Nacional y el Legajo B Seccional.",
+                    tutor: "Ubica el destino de las planillas del certificado, factura original, Solicitud Tipo 01 y constancias de CUIL/CUIT.",
+                    explanation: "Clasificar los documentos en el <strong>legajo</strong> A y B asegura el <strong>archivo</strong> y la <strong>distribución</strong> oficial.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["legajo", "archiv", "distri", "clasif", "docume", "asegur", "oficia", "prescr", "ordena", "direcc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Extravío de importación",
+                    title: "Trámite por duplicado con Solicitud Tipo 02",
+                    instruction: "Reúne los tres requisitos documentales para tramitar el duplicado por extravío del certificado de importación.",
+                    items: [
+                        { text: "Presentación de la Solicitud Tipo 02 acompañada de la denuncia policial de extravío", correct: true },
+                        { text: "Declaración jurada del peticionante asumiendo la responsabilidad civil y penal", correct: true },
+                        { text: "Realización de la verificación física de la unidad en la planta policial con Solicitud Tipo 12", correct: true },
+                        { text: "Certificado médico de aptitud física del adquirente para conducir el vehículo", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa el formulario 02, la denuncia policial, la declaración jurada de responsabilidad y la verificación 12.",
+                    explanation: "Ingresar la Solicitud Tipo <strong>02</strong>, adjuntar la <strong>denuncia</strong> policial y efectuar la <strong>verificación</strong> habilita el duplicado."
+                },
+                {
+                    type: 'text',
+                    badge: "Validación de voluntad",
+                    title: "Certificación de firmas de concesionario",
+                    instruction: "Guía la verificación de las firmas del comerciante o fábrica y del adquirente en el reverso del título y formulario.",
+                    tutor: "Contempla la actuación de escribanos o funcionarios del Registro para certificar la identidad de las partes.",
+                    explanation: "La <strong>certificación</strong> de las <strong>firmas</strong> por autoridad competente otorga <strong>validez</strong> a la declaración de voluntad.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["certif", "firmas", "valide", "autori", "compet", "otorga", "declar", "volunt", "guia", "verifi"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Beneficios fiscales",
+                    title: "Registro de exenciones impositivas",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En inscripciones por Ley 19.279 se asienta la inembargabilidad en el título y en el Legajo B", color: "green" },
+                        { text: "Los automotores adjudicados por rifa no requieren oblar impuestos de radicación o sellos provinciales", color: "red" },
+                        { text: "Las exenciones por uso diplomático requieren el certificado expedido por el Ministerio de Relaciones Exteriores", color: "green" },
+                        { text: "La franquicia para personas con discapacidad autoriza a cualquier familiar a figurar como titular único", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica los asientos obligatorios que deben volcarse en el legajo sobre leyes de protección especial.",
+                    explanation: "Asentar la <strong>ley</strong> en el legajo y verificar el certificado de <strong>Relaciones Exteriores</strong> formaliza la <strong>exención</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Entrega final",
+                    title: "Expedición de Título y Cédula",
+                    instruction: "Pauta el procedimiento de emisión y entrega del Título del Automotor y las Cédulas de Identificación al nuevo titular.",
+                    tutor: "Ordena la firma del registrador, la entrega de los elementos físicos o digitales y el archivo del expediente terminado.",
+                    explanation: "La <strong>expedición</strong> del <strong>título</strong> de propiedad y la <strong>cédula</strong> de identificación concluye la inscripción inicial.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["expedi", "titulo", "cedula", "propie", "identi", "conclu", "inscri", "inicia", "pauta", "proced"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Auditoría final",
+                    title: "Cierre del expediente de inscripción",
+                    instruction: "Compila las tres acciones de control final que debe realizar el registrador antes de archivar el trámite aprobado.",
+                    items: [
+                        { text: "Controlar el pago completo de aranceles y sellados de ley correspondientes", correct: true },
+                        { text: "Firmar y sellar los folios del Legajo B y emitir las constancias definitivas", correct: true },
+                        { text: "Cargar los datos de dominio y titularidad en el sistema informático nacional", correct: true },
+                        { text: "Destruir la Solicitud Tipo 01-D original para evitar la acumulación de papel", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona las tareas de liquidación, firma de asientos y actualización de la base de datos nacional.",
+                    explanation: "Verificar los <strong>aranceles</strong>, sellar los <strong>folios</strong> y actualizar la base <strong>nacional</strong> liquida la inscripción inicial."
+                }
+            ]
+        };
 
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Función en el trámite registral',
-            instruction: 'Explicá cuál es la función de las Solicitudes Tipo dentro del sistema registral del automotor.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('solicit')) c++; // solicitud
-                if (v.includes('tramit')) c++; // trámite
-                if (v.includes('registr')) c++; // registro
-                if (v.includes('instrument')) c++; // instrumento (extra)
-                if (v.includes('formal')) c++; // formal (extra)
-                if (v.includes('inscripc')) c++; // inscripción (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en cómo se inicia formalmente un trámite ante el Registro.',
-            explanation: 'Las Solicitudes Tipo son el instrumento formal mediante el cual se solicita la inscripción o modificación de datos ante el Registro del Automotor, dando inicio al trámite registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Principios registrales',
-            title: 'Principio de rogación',
-            instruction: '¿En qué consiste el principio de rogación aplicado al régimen del automotor?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('rogacion')) c++; // rogación
-                if (v.includes('peticion')) c++; // petición
-                if (v.includes('actuacion')) c++; // actuación
-                if (v.includes('pedid')) c++; // pedido (extra)
-                if (v.includes('interes')) c++; // interesada (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en quién impulsa la actuación del Registro.',
-            explanation: 'El principio de rogación establece que el Registro solo actúa a pedido de la parte interesada o de la autoridad competente, mediante la presentación de una Solicitud Tipo.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Solicitudes tipo',
-            title: 'Características generales',
-            instruction: 'Marcá las características propias de las Solicitudes Tipo.',
-            items: [
-                { text: 'Documento informal sin valor legal', correct: false },
-                { text: 'Instrumento obligatorio para trámites registrales', correct: true },
-                { text: 'Puede completarse de cualquier manera', correct: false },
-                { text: 'Tiene carácter de declaración jurada', correct: true }
-            ],
-            tutor: 'Identificá qué rasgos le otorgan validez legal.',
-            explanation: 'Las Solicitudes Tipo son obligatorias y tienen valor legal porque los datos consignados constituyen una declaración jurada.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Carácter de declaración jurada',
-            instruction: '¿Qué implica que los datos consignados en una Solicitud Tipo tengan carácter de declaración jurada?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('responsabil')) c++; // responsabilidad
-                if (v.includes('veracid')) c++; // veracidad
-                if (v.includes('legal')) c++; // legal (extra)
-                if (v.includes('asum')) c++; // asume (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en las consecuencias legales de la información brindada.',
-            explanation: 'El carácter de declaración jurada implica que quien firma la solicitud asume responsabilidad legal por la veracidad de los datos consignados.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Reglas de uso',
-            title: 'Principio de unicidad',
-            instruction: 
-                'Completá la frase.<br><br>' +
-                'El principio de unicidad de la rogación establece que debe utilizarse una Solicitud Tipo por cada __________ y por cada __________.',
-            blanks: ['automotor', 'tramite'],
-            tutor: 'Pensá en cantidad de vehículos y gestiones.',
-            explanation: 'El principio de unicidad busca individualizar cada trámite y cada automotor mediante una Solicitud Tipo específica.'
-        },
-        {
-            type: 'text',
-            badge: 'Reglas de completado',
-            title: 'Forma de llenado',
-            instruction: 'Explicá cómo deben completarse correctamente las Solicitudes Tipo.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('imprent')) c++; // imprenta
-                if (v.includes('tint')) c++; // tinta
-                if (v.includes('maquin')) c++; // máquina (extra)
-                if (v.includes('negr')) c++; // negra (extra)
-                if (v.includes('azul')) c++; // azul (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en prolijidad y legibilidad.',
-            explanation: 'Las Solicitudes Tipo deben completarse a máquina o con letra imprenta, en tinta negra o azul, cubriendo todos los datos requeridos.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Reglas de completado',
-            title: 'Errores frecuentes',
-            instruction: 'Marcá prácticas incorrectas al completar una Solicitud Tipo.',
-            items: [
-                { text: 'Completar con letra imprenta', correct: false },
-                { text: 'Usar corrector líquido', correct: true },
-                { text: 'Tachar espacios no utilizados', correct: false },
-                { text: 'Omitir datos requeridos', correct: true }
-            ],
-            tutor: 'Pensá qué acciones afectan la validez del formulario.',
-            explanation: 'El uso de corrector y la omisión de datos afectan la validez de la Solicitud Tipo.'
-        },
-        {
-            type: 'text',
-            badge: 'Enmiendas',
-            title: 'Correcciones permitidas',
-            instruction: '¿Cuándo es válida una enmienda en una Solicitud Tipo?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('enmiend')) c++; // enmienda
-                if (v.includes('observacion')) c++; // observaciones
-                if (v.includes('salv')) c++; // salva, salvar (extra)
-                if (v.includes('firm')) c++; // firma, firmada (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en cómo se salva un error.',
-            explanation: 'Una enmienda es válida cuando el error se salva en el rubro observaciones y es firmada por quien corresponda.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Solicitudes tipo',
-            title: 'Validez de datos',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Los datos consignados en la Solicitud Tipo carecen de valor legal.', color: 'red' },
-                { text: 'Puede usarse una misma Solicitud Tipo para varios automotores.', color: 'red' },
-                { text: 'Las Solicitudes Tipo son obligatorias para iniciar trámites registrales.', color: 'green' }
-            ],
-            tutor: 'Evaluá qué afirmaciones coinciden con los principios registrales.',
-            explanation: 'Las Solicitudes Tipo son obligatorias, tienen valor legal y se utilizan de forma individual por trámite y automotor.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Importancia operativa',
-            instruction: 'Explicá por qué las Solicitudes Tipo son fundamentales en el sistema registral automotor.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('control')) c++; // control
-                if (v.includes('formal')) c++; // formalidad
-                if (v.includes('orden')) c++; // orden (extra)
-                if (v.includes('segurid')) c++; // seguridad (extra)
-                if (v.includes('juridic')) c++; // jurídica (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en orden y seguridad jurídica.',
-            explanation: 'Las Solicitudes Tipo permiten ordenar, controlar y formalizar los trámites, garantizando seguridad jurídica en el registro automotor.'
-        },
-    ],
-
-    // ===================== ANÁLISIS CRÍTICO =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Alcance normativo',
-            instruction: 'Analizá por qué el uso de Solicitudes Tipo es obligatorio en los trámites registrales del automotor.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('obligatori')) c++; // obligatoriedad
-                if (v.includes('normativ')) c++; // normativa
-                if (v.includes('registr')) c++; // registro
-                if (v.includes('ajust')) c++; // ajusten (extra)
-                if (v.includes('vigent')) c++; // vigente (extra)
-                if (v.includes('actuar')) c++; // actuar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la norma que regula la actuación del Registro.',
-            explanation: 'El uso obligatorio de Solicitudes Tipo asegura que los trámites se ajusten a la normativa vigente y habilita al Registro a actuar válidamente.'
-        },
-        {
-            type: 'text',
-            badge: 'Principios registrales',
-            title: 'Consecuencias del principio de rogación',
-            instruction: '¿Qué sucede si no existe una solicitud expresa para iniciar un trámite registral?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('peticion')) c++; // petición
-                if (v.includes('actuacion')) c++; // actuación
-                if (v.includes('tramit')) c++; // trámite
-                if (v.includes('no')) c++; // no (extra, para 'no puede actuar')
-                if (v.includes('pedid')) c++; // pedido (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la inactividad del Registro.',
-            explanation: 'Sin una solicitud expresa, el Registro no puede actuar, ya que su intervención depende exclusivamente del pedido formal del interesado o autoridad competente.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Enmiendas',
-            title: 'Impacto en la validez',
-            instruction: 'Marcá las situaciones que invalidan una Solicitud Tipo.',
-            items: [
-                { text: 'Corrección salvada en observaciones', correct: false },
-                { text: 'Enmienda total del nombre de una parte', correct: true },
-                { text: 'Uso de corrector', correct: true },
-                { text: 'Enmienda parcial legible', correct: false }
-            ],
-            tutor: 'Evaluá si el dato original puede verificarse.',
-            explanation: 'Las enmiendas que impiden identificar datos esenciales o eliminan la legibilidad invalidan la Solicitud Tipo.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Correcciones admisibles',
-            instruction: 'Explicá por qué algunas enmiendas están permitidas y otras no.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('identific')) c++; // identificación, identificar
-                if (v.includes('dat')) c++; // datos
-                if (v.includes('esencial')) c++; // esenciales
-                if (v.includes('original')) c++; // original (extra)
-                if (v.includes('afect')) c++; // afectan (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la posibilidad de verificar la información original.',
-            explanation: 'Las enmiendas se permiten cuando no afectan datos esenciales y permiten identificar claramente la información original consignada.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Validez',
-            title: 'Plazo de vigencia',
-            instruction: 
-                'Completá la frase.<br><br>' +
-                'Las Solicitudes Tipo tienen una vigencia de __________ días __________ administrativos desde su firma o certificación.',
-            blanks: ['90', 'habiles'],
-            tutor: 'Pensá en el plazo establecido por la normativa.',
-            explanation: 'El plazo de vigencia limita temporalmente la eficacia de la Solicitud Tipo.'
-        },
-        {
-            type: 'text',
-            badge: 'Validez',
-            title: 'Mora',
-            instruction: 'Explicá las consecuencias de presentar una Solicitud Tipo fuera del plazo de vigencia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('recarg')) c++; // recargo
-                if (v.includes('vencimient')) c++; // vencimiento
-                if (v.includes('arancel')) c++; // arancel (extra)
-                if (v.includes('adicional')) c++; // adicional (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en el impacto económico del atraso.',
-            explanation: 'La presentación fuera de plazo genera un recargo adicional sobre el arancel correspondiente, conforme el tiempo de mora transcurrido.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Solicitudes tipo',
-            title: 'Gratuidad',
-            instruction: 'Marcá los requisitos necesarios para la entrega gratuita de una Solicitud Tipo.',
-            items: [
-                { text: 'Ingreso del trámite en el mismo acto', correct: true },
-                { text: 'Firma sin certificación', correct: false },
-                { text: 'Presentación como minuta', correct: false },
-                { text: 'Certificación de firma ante el encargado', correct: true }
-            ],
-            tutor: 'Identificá condiciones que deben cumplirse juntas.',
-            explanation: 'La gratuidad solo se aplica cuando se certifica la firma y se ingresa el trámite en el mismo acto.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes digitales',
-            title: 'Correcciones',
-            instruction: 'Analizá por qué las correcciones en Solicitudes Tipo digitales deben realizarse en hoja anexa.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('inalterabil')) c++; // inalterabilidad
-                if (v.includes('respald')) c++; // respaldo
-                if (v.includes('integrid')) c++; // integridad (extra)
-                if (v.includes('preserv')) c++; // preserva (extra)
-                if (v.includes('alter')) c++; // alterar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la integridad del formulario impreso.',
-            explanation: 'La hoja anexa preserva la integridad del formulario digital impreso y permite documentar aclaraciones sin alterar el original.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Validez',
-            title: 'Evaluación normativa',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Una Solicitud Tipo vencida no puede generar consecuencias económicas.', color: 'red' },
-                { text: 'Las Solicitudes Tipo digitales pueden corregirse directamente sobre el formulario.', color: 'red' },
-                { text: 'La vigencia de la Solicitud Tipo limita temporalmente su eficacia.', color: 'green' }
-            ],
-            tutor: 'Revisá qué establece la normativa sobre plazos y correcciones.',
-            explanation: 'La vigencia y las reglas de corrección determinan la eficacia legal de la Solicitud Tipo.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes tipo',
-            title: 'Riesgos operativos',
-            instruction: 'Explicá qué riesgos se generan al no respetar las reglas de uso de las Solicitudes Tipo.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('rechaz')) c++; // rechazo
-                if (v.includes('demor')) c++; // demora
-                if (v.includes('cost')) c++; // costos (extra)
-                if (v.includes('adicional')) c++; // adicionales (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en el impacto sobre el trámite.',
-            explanation: 'El incumplimiento de las reglas puede provocar rechazos, demoras y costos adicionales en la tramitación registral.'
-        },
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Inicio del trámite',
-            title: 'Presentación incompleta',
-            instruction: 'Un gestor presenta una Solicitud Tipo con datos incompletos y espacios sin tachar. ¿Qué inconveniente puede generar esta situación en el trámite?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('dat')) c++; // datos
-                if (v.includes('rechaz')) c++; // rechazo
-                if (v.includes('validez')) c++; // validez
-                if (v.includes('observacion')) c++; // observaciones (extra)
-                if (v.includes('formal')) c++; // formales (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en los requisitos formales exigidos.',
-            explanation: 'La falta de datos y espacios sin tachar puede generar observaciones o el rechazo del trámite por incumplir las reglas formales.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Inicio del trámite',
-            title: 'Conductas del gestor',
-            instruction: 'Indicá si las conductas son correctas o incorrectas.',
-            items: [
-                { text: 'Dejar espacios en blanco sin tachar.', color: 'red' },
-                { text: 'Presentar la Solicitud Tipo con todos los datos completos.', color: 'green' },
-                { text: 'Completar el formulario con letra imprenta.', color: 'green' }
-            ],
-            tutor: 'Evaluá qué conductas respetan las reglas formales.',
-            explanation: 'El correcto llenado del formulario evita observaciones y demoras en el trámite.'
-        },
-        {
-            type: 'text',
-            badge: 'Enmiendas',
-            title: 'Error en los datos',
-            instruction: 'Durante el llenado de una Solicitud Tipo se detecta un error en un dato secundario. ¿Cómo debe proceder el peticionante?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('enmiend')) c++; // enmienda
-                if (v.includes('observacion')) c++; // observaciones
-                if (v.includes('rubr')) c++; // rubro (extra)
-                if (v.includes('firm')) c++; // firmada (extra)
-                if (v.includes('validez')) c++; // validez (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en cómo se salva un error.',
-            explanation: 'Debe realizarse la enmienda en el rubro observaciones y ser firmada para conservar la validez del formulario.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Enmiendas',
-            title: 'Procedimiento correcto',
-            instruction: 'Marcá las acciones correctas ante un error en la Solicitud Tipo.',
-            items: [
-                { text: 'Rehacer toda la solicitud sin necesidad', correct: false },
-                { text: 'Salvar el error en observaciones', correct: true },
-                { text: 'Usar corrector líquido', correct: false },
-                { text: 'Firmar la enmienda', correct: true }
-            ],
-            tutor: 'Identificá qué acciones mantienen la validez.',
-            explanation: 'Las enmiendas válidas deben ser visibles y estar firmadas.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes digitales',
-            title: 'Corrección indebida',
-            instruction: 'Un gestor modifica directamente el contenido impreso de una Solicitud Tipo digital. ¿Qué problema se genera?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('invalidez')) c++; // invalidez
-                if (v.includes('hoj')) c++; // hoja
-                if (v.includes('anex')) c++; // anexa
-                if (v.includes('impres')) c++; // impreso (extra)
-                if (v.includes('modific')) c++; // modificar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en lo que no puede alterarse.',
-            explanation: 'Modificar el formulario digital impreso invalida la solicitud, ya que las correcciones deben realizarse en hoja anexa.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Solicitudes digitales',
-            title: 'Evaluación de prácticas',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La hoja anexa preserva la integridad del formulario.', color: 'green' },
-                { text: 'Las Solicitudes Tipo digitales pueden corregirse sobre el formulario impreso.', color: 'red' },
-                { text: 'Las aclaraciones deben realizarse en hoja anexa firmada.', color: 'green' }
-            ],
-            tutor: 'Revisá cómo se resguardan los formularios digitales.',
-            explanation: 'El uso de hoja anexa asegura la validez de las Solicitudes Tipo digitales.'
-        },
-        {
-            type: 'text',
-            badge: 'Validez',
-            title: 'Solicitud vencida',
-            instruction: 'Se presenta una Solicitud Tipo firmada hace más de 90 días hábiles. ¿Qué efecto produce esta situación?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('vencimient')) c++; // vencimiento
-                if (v.includes('recarg')) c++; // recargo
-                if (v.includes('vigenc')) c++; // vigencia (extra)
-                if (v.includes('rehac')) c++; // rehacer (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en la vigencia del formulario.',
-            explanation: 'La solicitud pierde vigencia y su presentación genera recargos o la necesidad de rehacer el trámite.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Validez',
-            title: 'Consecuencias del vencimiento',
-            instruction: 'Marcá las consecuencias posibles de presentar una Solicitud Tipo vencida.',
-            items: [
-                { text: 'Uso normal sin consecuencias', correct: false },
-                { text: 'Rechazo del trámite', correct: true },
-                { text: 'Demora en la inscripción', correct: true },
-                { text: 'Aplicación de recargos', correct: true }
-            ],
-            tutor: 'Pensá en efectos administrativos y económicos.',
-            explanation: 'El vencimiento afecta la eficacia del trámite y puede generar costos adicionales.'
-        },
-        {
-            type: 'text',
-            badge: 'Gratuidad',
-            title: 'Evaluación del caso',
-            instruction: 'Un peticionante solicita una Solicitud Tipo gratuita pero no ingresa el trámite en el mismo acto. ¿Corresponde la gratuidad?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('gratu')) c++; // gratuidad
-                if (v.includes('requisit')) c++; // requisitos
-                if (v.includes('no')) c++; // no (extra)
-                if (v.includes('conjunt')) c++; // conjuntamente (extra)
-                if (v.includes('certific')) c++; // certificación (extra)
-                if (v.includes('ingres')) c++; // ingreso (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en condiciones simultáneas.',
-            explanation: 'No corresponde la gratuidad, ya que deben cumplirse conjuntamente la certificación de firma y el ingreso del trámite.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Gratuidad',
-            title: 'Análisis de condiciones',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'La gratuidad se aplica solo si se certifica la firma.', color: 'red' },
-                { text: 'Las Solicitudes Tipo minuta siempre son gratuitas.', color: 'red' },
-                { text: 'La gratuidad requiere certificación de firma e ingreso del trámite.', color: 'green' }
-            ],
-            tutor: 'Verificá cuándo se cumplen todos los requisitos.',
-            explanation: 'La gratuidad solo rige cuando se cumplen todas las condiciones exigidas.'
-        },
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Solicitudes tipo',
-            title: 'Verificación previa',
-            instruction: 'Marcá los controles que debés realizar antes de presentar una Solicitud Tipo.',
-            items: [
-                { text: 'Verificar firmas de las partes', correct: true },
-                { text: 'Revisar la vigencia de la solicitud', correct: true },
-                { text: 'Completar todos los datos requeridos', correct: true },
-                { text: 'Dejar espacios en blanco sin tachar', correct: false }
-            ],
-            tutor: 'Pensá en evitar observaciones del Registro.',
-            explanation: 'La revisión previa reduce rechazos y demoras en el trámite.'
-        },
-        {
-            type: 'text',
-            badge: 'Reglas de completado',
-            title: 'Aplicación práctica',
-            instruction: 'Explicá por qué es importante tachar los espacios no utilizados en una Solicitud Tipo.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('clarid')) c++; // claridad
-                if (v.includes('segurid')) c++; // seguridad
-                if (v.includes('agreg')) c++; // agregados (extra)
-                if (v.includes('indebid')) c++; // indebidos (extra)
-                if (v.includes('evit')) c++; // evitar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en evitar agregados posteriores.',
-            explanation: 'Tachar los espacios evita agregados indebidos y garantiza claridad y seguridad en la información presentada.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Validez',
-            title: 'Control de vigencia',
-            instruction: 
-                'Completá las frases.<br><br>' +
-                'Antes de presentar una Solicitud Tipo es necesario verificar que no haya superado los __________ días __________ de vigencia.',
-            blanks: ['90', 'habiles'],
-            tutor: 'Pensá en el plazo normativo.',
-            explanation: 'El control de vigencia evita recargos y rechazos del trámite.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Enmiendas',
-            title: 'Prácticas correctas',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'Usar corrector líquido para tapar un error.', color: 'red' },
-                { text: 'Salvar un error en el rubro observaciones y firmarlo.', color: 'green' },
-                { text: 'Permitir que el dato original sea legible.', color: 'green' }
-            ],
-            tutor: 'Evaluá qué prácticas mantienen la validez del formulario.',
-            explanation: 'Las enmiendas válidas deben ser visibles y correctamente salvadas.'
-        },
-        {
-            type: 'text',
-            badge: 'Solicitudes digitales',
-            title: 'Procedimiento correcto',
-            instruction: '¿Cómo deben realizarse las correcciones en una Solicitud Tipo digital?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('hoj')) c++; // hoja
-                if (v.includes('anex')) c++; // anexa
-                if (v.includes('firm')) c++; // firma
-                if (v.includes('modific')) c++; // modificar (extra)
-                if (v.includes('impres')) c++; // impreso (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en preservar el formulario original.',
-            explanation: 'Las correcciones deben realizarse en hoja anexa firmada por las partes, sin modificar el formulario digital impreso.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Gratuidad',
-            title: 'Condiciones necesarias',
-            instruction: 'Marcá las condiciones que deben cumplirse para que una Solicitud Tipo sea gratuita.',
-            items: [
-                { text: 'Firma sin certificación', correct: false },
-                { text: 'Ingreso del trámite en el mismo acto', correct: true },
-                { text: 'Presentación como minuta', correct: false },
-                { text: 'Certificación de firmas ante el encargado', correct: true }
-            ],
-            tutor: 'Identificá requisitos simultáneos.',
-            explanation: 'La gratuidad solo se aplica cuando se cumplen ambas condiciones en forma conjunta.'
-        },
-        {
-            type: 'text',
-            badge: 'Validez',
-            title: 'Gestión del vencimiento',
-            instruction: '¿Qué acción práctica conviene realizar si una Solicitud Tipo está próxima a vencer?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('prevenc')) c++; // prevención
-                if (v.includes('recarg')) c++; // recargo
-                if (v.includes('present')) c++; // presentar (extra)
-                if (v.includes('rehac')) c++; // rehacer (extra)
-                if (v.includes('evit')) c++; // evitar (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en evitar costos adicionales.',
-            explanation: 'Conviene presentar el trámite antes del vencimiento o rehacer la solicitud para evitar recargos y demoras.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Presentación del trámite',
-            title: 'Evaluación operativa',
-            instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
-            items: [
-                { text: 'El Registro puede actuar sin Solicitud Tipo.', color: 'red' },
-                { text: 'La revisión previa evita rechazos.', color: 'green' },
-                { text: 'Presentar una Solicitud Tipo vencida puede generar recargos.', color: 'green' }
-            ],
-            tutor: 'Pensá en cómo optimizar el trámite.',
-            explanation: 'La correcta gestión previa mejora la eficiencia del trámite registral.'
-        },
-        {
-            type: 'text',
-            badge: 'Procedimiento registral',
-            title: 'Buenas prácticas',
-            instruction: '¿Por qué es importante respetar todas las reglas formales al presentar una Solicitud Tipo?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                let c = 0;
-                if (v.includes('eficienc')) c++; // eficiencia
-                if (v.includes('segurid')) c++; // seguridad
-                if (v.includes('evit')) c++; // evita (extra)
-                if (v.includes('observacion')) c++; // observaciones (extra)
-                if (v.includes('garantiz')) c++; // garantiza (extra)
-                if (v.includes('validez')) c++; // validez (extra)
-                return c >= 2;
-            },
-            tutor: 'Pensá en tiempos y validez.',
-            explanation: 'Respetar las reglas formales asegura eficiencia, evita observaciones y garantiza la validez del trámite.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Solicitudes tipo',
-            title: 'Cierre práctico',
-            instruction: 'Marcá las buenas prácticas finales en el uso de Solicitudes Tipo.',
-            items: [
-                { text: 'Ignorar observaciones', correct: false },
-                { text: 'Controlar vigencia', correct: true },
-                { text: 'Usar letra imprenta', correct: true },
-                { text: 'Revisar datos antes de firmar', correct: true }
-            ],
-            tutor: 'Pensá en un trámite prolijo y seguro.',
-            explanation: 'Las buenas prácticas fortalecen la validez y agilizan los trámites registrales.'
-        }
-    ]
-};
-
-        let currentModule = '';
+let currentModule = '';
         let currentIndex = 0;
         let attemptCount = 0;
         let lastAudioModule = null;
